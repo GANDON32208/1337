@@ -1,0 +1,115 @@
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('[data-stagger]').forEach((group) => {
+    [...group.children].forEach((child, i) => {
+      child.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
+    });
+  });
+  document.querySelectorAll('.reveal, .statement').forEach((el) => io.observe(el));
+
+  // Nav material + hero parallax
+  const nav = document.getElementById('nav');
+  const heroInner = document.querySelector('.hero-inner');
+  const planet = document.querySelector('.planet');
+  let ticking = false;
+
+  function onScroll() {
+    ticking = false;
+    const y = scrollY;
+    nav.classList.toggle('scrolled', y > 40);
+    if (reduce.matches) return;
+    const p = Math.min(y / innerHeight, 1);
+    heroInner.style.transform = `translate3d(0,${(p * 70).toFixed(1)}px,0)`;
+    heroInner.style.opacity = Math.max(0, 1 - p * 1.15).toFixed(3);
+    planet.style.transform = `translate3d(0,${(76 - p * 10).toFixed(2)}%,0) scale(${(1 + p * 0.08).toFixed(3)})`;
+  }
+
+  addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+
+  reduce.addEventListener?.('change', () => {
+    heroInner.style.cssText = '';
+    planet.style.cssText = '';
+    onScroll();
+  });
+  onScroll();
+
+  // Faction tabs
+  const seg = document.getElementById('seg');
+  const enemies = document.getElementById('enemies');
+  const tabs = [...seg.querySelectorAll('[role="tab"]')];
+  const panels = [...enemies.querySelectorAll('[role="tabpanel"]')];
+
+  function moveThumb(tab) {
+    const r = tab.getBoundingClientRect();
+    const sr = seg.getBoundingClientRect();
+    seg.style.setProperty('--x', r.left - sr.left - seg.clientLeft + 'px');
+    seg.style.setProperty('--w', r.width + 'px');
+  }
+
+  function selectTab(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => {
+      const on = p.id === tab.getAttribute('aria-controls');
+      p.hidden = !on;
+      p.classList.toggle('active', on);
+    });
+    const cs = getComputedStyle(tab);
+    enemies.style.setProperty('--accent', cs.getPropertyValue('--c').trim());
+    enemies.style.setProperty('--accent-soft', cs.getPropertyValue('--cs').trim());
+    moveThumb(tab);
+  }
+
+  tabs.forEach((t) => t.addEventListener('click', () => selectTab(t)));
+
+  seg.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') n = 0;
+    else if (e.key === 'End') n = tabs.length - 1;
+    if (n === null) return;
+    e.preventDefault();
+    tabs[n].focus();
+    selectTab(tabs[n]);
+  });
+
+  const initialTab = tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0];
+  selectTab(initialTab);
+  requestAnimationFrame(() => seg.classList.add('ready'));
+
+  const reposition = () => moveThumb(seg.querySelector('[aria-selected="true"]'));
+  addEventListener('resize', reposition);
+  document.fonts?.ready.then(reposition);
+
+  // Enlist button
+  const enlist = document.getElementById('enlist');
+  const note = document.getElementById('enlist-note');
+  enlist.addEventListener('click', () => {
+    if (enlist.classList.contains('done')) return;
+    enlist.classList.add('done');
+    enlist.textContent = 'Вы в отряде ✓';
+    note.textContent = 'Отряд укомплектован. За Демократию!';
+  });
+})();
