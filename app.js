@@ -103,6 +103,47 @@
   addEventListener('resize', reposition);
   document.fonts?.ready.then(reposition);
 
+  // Interface sound
+  const soundBtn = document.getElementById('sound');
+  let soundOn = true;
+  try { soundOn = localStorage.getItem('hd2-sound') !== 'off'; } catch {}
+  let ac;
+  function syncSound() {
+    soundBtn.setAttribute('aria-pressed', String(soundOn));
+    try { localStorage.setItem('hd2-sound', soundOn ? 'on' : 'off'); } catch {}
+  }
+  function blip(freq) {
+    if (!soundOn) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    try {
+      ac ||= new Ctx();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime;
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.06);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.07, t + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+      osc.connect(gain).connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + 0.1);
+    } catch {}
+  }
+  syncSound();
+  document.addEventListener('pointerdown', (e) => {
+    const btn = e.target.closest('.btn, .seg button');
+    if (btn && !btn.disabled) blip(btn.matches('.btn-primary') ? 620 : 480);
+  });
+  soundBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    syncSound();
+    blip(660);
+  });
+
   // Enlist button
   const enlist = document.getElementById('enlist');
   const note = document.getElementById('enlist-note');

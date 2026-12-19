@@ -24,11 +24,21 @@
         <span class="brand-mark" aria-hidden="true">★</span>HELLDIVERS <span class="brand-ii">II</span>
       </a>
       <nav class="nav-links" aria-label="Разделы">
-        <a href="#war">Война</a>
+        <a href="#start">С чего начать</a>
         <a href="#stratagems">Стратагемы</a>
         <a href="#enemies">Враги</a>
+        <a href="#shots">Скриншоты</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#join">Вступить</a>
+      <div class="nav-right">
+        <button class="icon-btn" id="sound" type="button" aria-pressed="true" aria-label="Звук интерфейса" title="Звук интерфейса">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z"/>
+            <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#join">Вступить</a>
+      </div>
     </div>
   </header>
 
@@ -65,6 +75,39 @@
           <div class="stat reveal"><p class="stat-num">3</p><p class="stat-label">фракции в галактике</p></div>
           <div class="stat reveal"><p class="stat-num">2</p><p class="stat-label">платформы: PS5 и PC</p></div>
           <div class="stat reveal"><p class="stat-num">100%</p><p class="stat-label">управляемой демократии</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">С чего начать</p>
+          <h2 class="h2 grad">От высадки до эвакуации.</h2>
+          <p class="section-lede">Четыре шага, чтобы первая миссия прошла не как в тире, а как надо.</p>
+        </div>
+
+        <div class="steps" data-stagger>
+          <article class="step reveal">
+            <span class="step-no">01</span>
+            <h3>Пройди обучение</h3>
+            <p>Управление, стрельба и первый орбитальный удар — пять минут, которые спасут отряд.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-no">02</span>
+            <h3>Собери отряд</h3>
+            <p>Четыре бойца сильнее одного. Играйте с друзьями или зовите случайных героев по SOS.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-no">03</span>
+            <h3>Выбери фронт</h3>
+            <p>Терминиды, Автоматы или Просветлённые — у каждой фракции свой характер боя.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step-no">04</span>
+            <h3>Вернись живым</h3>
+            <p>Эвакуация — часть задания. Держите зону, пока шаттл не сядет и не поднимется снова.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -132,55 +175,93 @@
         <div class="enemy-stage">
           <div class="panel active" role="tabpanel" id="p-term" aria-labelledby="t-term">
             <div class="panel-grid">
-              <div class="panel-head">
-                <span class="panel-no">01 / 03</span>
-                <h3>Терминиды</h3>
-                <span class="tag">Рой</span>
-              </div>
-              <div class="panel-body">
-                <p class="panel-text">Жуки, охотники и огромные Титы. Нападают толпой, ползут из-под земли и не знают слова «отступить».</p>
-                <ul class="tips">
-                  <li>Огнемёт и огненная буря — лучшее лекарство от роя.</li>
-                  <li>Цельтесь в головы и не дайте окружить отряд.</li>
-                </ul>
+              <figure class="panel-shot">
+                <img src="assets/enemy-terminids.jpg" width="1280" height="720" alt="Хельдайвер с винтовкой против гигантских Терминидов в зелёном тумане" decoding="async">
+              </figure>
+              <div class="panel-copy">
+                <div class="panel-head">
+                  <span class="panel-no">01 / 03</span>
+                  <h3>Терминиды</h3>
+                  <span class="tag">Рой</span>
+                </div>
+                <div class="panel-body">
+                  <p class="panel-text">Жуки, охотники и огромные Титы. Нападают толпой, ползут из-под земли и не знают слова «отступить».</p>
+                  <ul class="tips">
+                    <li>Огнемёт и огненная буря — лучшее лекарство от роя.</li>
+                    <li>Цельтесь в головы и не дайте окружить отряд.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="panel" role="tabpanel" id="p-auto" aria-labelledby="t-auto" hidden>
             <div class="panel-grid">
-              <div class="panel-head">
-                <span class="panel-no">02 / 03</span>
-                <h3>Автоматы</h3>
-                <span class="tag">Огонь</span>
-              </div>
-              <div class="panel-body">
-                <p class="panel-text">Армия машин с железной дисциплиной: пехота, шагоходы и тяжёлые орудия. Они не бегут и не прощают ошибок.</p>
-                <ul class="tips">
-                  <li>Ложитесь за укрытием — их пули не летают по воздуху.</li>
-                  <li>Ломайте строй, пока не подошло подкрепление.</li>
-                </ul>
+              <figure class="panel-shot">
+                <img src="assets/enemy-automatons.jpg" width="1280" height="720" alt="Хельдайвер целится вверх, пока над полем боя горит техника Автоматов" decoding="async">
+              </figure>
+              <div class="panel-copy">
+                <div class="panel-head">
+                  <span class="panel-no">02 / 03</span>
+                  <h3>Автоматы</h3>
+                  <span class="tag">Огонь</span>
+                </div>
+                <div class="panel-body">
+                  <p class="panel-text">Армия машин с железной дисциплиной: пехота, шагоходы и тяжёлые орудия. Они не бегут и не прощают ошибок.</p>
+                  <ul class="tips">
+                    <li>Ложитесь за укрытием — их пули не летают по воздуху.</li>
+                    <li>Ломайте строй, пока не подошло подкрепление.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="panel" role="tabpanel" id="p-illu" aria-labelledby="t-illu" hidden>
             <div class="panel-grid">
-              <div class="panel-head">
-                <span class="panel-no">03 / 03</span>
-                <h3>Просветлённые</h3>
-                <span class="tag">Разум</span>
-              </div>
-              <div class="panel-body">
-                <p class="panel-text">Гости из-за края галактики. Парят над землёй, держат щиты и обращают ваши же технологии против вас.</p>
-                <ul class="tips">
-                  <li>Сбивайте щиты концентрированным огнём.</li>
-                  <li>Не дайте им окружить отряд и отрезать путь к эвакуации.</li>
-                </ul>
+              <figure class="panel-shot">
+                <img src="assets/enemy-illuminate.jpg" width="1280" height="720" alt="Хельдайверы против светящегося треножника Просветлённых в ночном тумане" decoding="async">
+              </figure>
+              <div class="panel-copy">
+                <div class="panel-head">
+                  <span class="panel-no">03 / 03</span>
+                  <h3>Просветлённые</h3>
+                  <span class="tag">Разум</span>
+                </div>
+                <div class="panel-body">
+                  <p class="panel-text">Гости из-за края галактики. Парят над землёй, держат щиты и обращают ваши же технологии против вас.</p>
+                  <ul class="tips">
+                    <li>Сбивайте щиты концентрированным огнём.</li>
+                    <li>Не дайте им окружить отряд и отрезать путь к эвакуации.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section" id="shots">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <p class="eyebrow">Скриншоты</p>
+          <h2 class="h2 grad">Война крупным планом.</h2>
+          <p class="section-lede">Настоящие кадры из игры — от высадки до последнего залпа.</p>
+        </div>
+
+        <div class="gallery" data-stagger>
+          <figure class="shot shot-wide reveal">
+            <img src="assets/shot-1.jpg" width="1280" height="720" alt="Хельдайвер целится из винтовки в фиолетовом тумане боя" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot reveal">
+            <img src="assets/shot-2.jpg" width="1280" height="720" alt="Хельдайвер бежит мимо огненного взрыва на выжженной земле" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot reveal">
+            <img src="assets/shot-3.jpg" width="1280" height="720" alt="Отряд из четырёх Хельдайверов идёт по пустыне на закате" loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <p class="gallery-credit reveal">Скриншоты: Steam · Arrowhead Game Studios</p>
       </div>
     </section>
 
