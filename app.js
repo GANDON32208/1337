@@ -103,6 +103,19 @@
   addEventListener('resize', reposition);
   document.fonts?.ready.then(reposition);
 
+  // Stratagem clips: play only while on screen, never under reduced motion
+  const clips = [...document.querySelectorAll('.card-media video')];
+  const clipIO = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting && !reduce.matches) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  }, { threshold: 0.35 });
+  clips.forEach((v) => clipIO.observe(v));
+  reduce.addEventListener?.('change', () => {
+    clips.forEach((v) => { clipIO.unobserve(v); clipIO.observe(v); });
+  });
+
   // Interface sound
   const soundBtn = document.getElementById('sound');
   let soundOn = true;
