@@ -120,19 +120,30 @@
     clips.forEach((v) => { clipIO.unobserve(v); clipIO.observe(v); });
   });
 
-  // Lightbox: expand a stratagem clip almost full-screen
+  // Lightbox: expand a stratagem clip from its card, almost full-screen
   const lightbox = document.getElementById('lightbox');
   const lbVideo = document.getElementById('lightbox-video');
   const lbTitle = document.getElementById('lightbox-title');
   const lbCode = document.getElementById('lightbox-code');
   const lbCredit = document.getElementById('lightbox-credit');
   const lbClose = document.getElementById('lightbox-close');
+  const MORPH = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  let openAnim = null;
+  let closeAnim = null;
+  let openRect = null;
 
   document.querySelectorAll('.media-open').forEach((btn) => {
+    const media = btn.closest('.card-media');
+    const card = btn.closest('.card');
+    const press = (on) => media.classList.toggle('pressing', on);
+    btn.addEventListener('pointerdown', () => press(true));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => btn.addEventListener(ev, () => press(false)));
+
     btn.addEventListener('click', () => {
-      const card = btn.closest('.card');
+      press(false);
+      if (lightbox.open) return;
       const cardVideo = card.querySelector('video');
-      lbVideo.src = card.querySelector('source').getAttribute('src');
+      lbVideo.src = card.querySelector('source').getAttribute('src').replace(/\.mp4$/, '-hd.mp4');
       lbVideo.poster = cardVideo.getAttribute('poster') || '';
       lbTitle.textContent = card.querySelector('h3').textContent;
       lbCode.textContent = card.querySelector('.code').textContent;
@@ -148,14 +159,56 @@
       }
       lightboxOpen = true;
       clips.forEach((v) => v.pause());
+      const srcRect = media.getBoundingClientRect();
+      lightbox.classList.remove('closing');
       lightbox.showModal();
-      if (!reduce.matches) lbVideo.play().catch(() => {});
+      const dstRect = lightbox.getBoundingClientRect();
+      openRect = { src: srcRect, dst: dstRect };
+      if (!reduce.matches) {
+        const s = srcRect.width / dstRect.width;
+        const dx = srcRect.left + srcRect.width / 2 - (dstRect.left + dstRect.width / 2);
+        const dy = srcRect.top + srcRect.height / 2 - (dstRect.top + dstRect.height / 2);
+        openAnim = lightbox.animate([
+          { transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`, borderRadius: '22px', opacity: 0.65 },
+          { transform: 'translate(0px, 0px) scale(1)', borderRadius: getComputedStyle(lightbox).borderRadius, opacity: 1 }
+        ], { duration: 560, easing: MORPH });
+        openAnim.onfinish = () => { openAnim = null; };
+        openAnim.oncancel = () => { openAnim = null; };
+      }
+      lbVideo.play().catch(() => {});
     });
   });
 
-  lbClose.addEventListener('click', () => lightbox.close());
+  function closeLightbox() {
+    if (!lightbox.open || lightbox.classList.contains('closing')) return;
+    if (reduce.matches || !openRect) {
+      lightbox.close();
+      return;
+    }
+    const cs = getComputedStyle(lightbox);
+    const fromTransform = cs.transform === 'none' ? 'translate(0px, 0px) scale(1)' : cs.transform;
+    const fromRadius = cs.borderRadius;
+    if (openAnim) { openAnim.cancel(); openAnim = null; }
+    const { src, dst } = openRect;
+    const s = src.width / dst.width;
+    const dx = src.left + src.width / 2 - (dst.left + dst.width / 2);
+    const dy = src.top + src.height / 2 - (dst.top + dst.height / 2);
+    lightbox.classList.add('closing');
+    closeAnim = lightbox.animate([
+      { transform: fromTransform, borderRadius: fromRadius, opacity: 1 },
+      { transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${s.toFixed(4)})`, borderRadius: '22px', opacity: 0.2 }
+    ], { duration: 360, easing: MORPH });
+    closeAnim.onfinish = () => { closeAnim = null; lightbox.close(); };
+    closeAnim.oncancel = () => { closeAnim = null; };
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    closeLightbox();
+  });
   lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) lightbox.close();
+    if (e.target === lightbox) closeLightbox();
   });
   lbVideo.addEventListener('click', () => {
     if (lbVideo.paused) lbVideo.play().catch(() => {});
@@ -163,51 +216,14 @@
   });
   lightbox.addEventListener('close', () => {
     lightboxOpen = false;
+    lightbox.classList.remove('closing');
+    if (openAnim) { openAnim.cancel(); openAnim = null; }
+    if (closeAnim) { closeAnim.cancel(); closeAnim = null; }
+    openRect = null;
     lbVideo.pause();
     lbVideo.removeAttribute('src');
     lbVideo.load();
     if (!reduce.matches) visibleClips.forEach((v) => v.play().catch(() => {}));
-  });
-
-  // Interface sound
-  const soundBtn = document.getElementById('sound');
-  let soundOn = true;
-  try { soundOn = localStorage.getItem('hd2-sound') !== 'off'; } catch {}
-  let ac;
-  function syncSound() {
-    soundBtn.setAttribute('aria-pressed', String(soundOn));
-    try { localStorage.setItem('hd2-sound', soundOn ? 'on' : 'off'); } catch {}
-  }
-  function blip(freq) {
-    if (!soundOn) return;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    try {
-      ac ||= new Ctx();
-      if (ac.state === 'suspended') ac.resume();
-      const t = ac.currentTime;
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, t);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.06);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.07, t + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
-      osc.connect(gain).connect(ac.destination);
-      osc.start(t);
-      osc.stop(t + 0.1);
-    } catch {}
-  }
-  syncSound();
-  document.addEventListener('pointerdown', (e) => {
-    const btn = e.target.closest('.btn, .seg button, .media-open, .lightbox-close');
-    if (btn && !btn.disabled) blip(btn.matches('.btn-primary') ? 620 : 480);
-  });
-  soundBtn.addEventListener('click', () => {
-    soundOn = !soundOn;
-    syncSound();
-    blip(660);
   });
 
   // Enlist button

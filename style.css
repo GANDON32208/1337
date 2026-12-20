@@ -118,28 +118,6 @@ section[id] { scroll-margin-top: 72px; }
 .nav-links a { color: rgba(245, 245, 247, .7); transition: color .2s ease; }
 .nav-links a:hover { color: #fff; }
 .nav-right { display: flex; align-items: center; gap: 8px; }
-.icon-btn {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, .16);
-  background: transparent;
-  color: var(--fg);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform .15s var(--ease-out), background-color .2s ease, color .2s ease;
-}
-.icon-btn:active { transform: scale(.94); }
-.icon-btn[aria-pressed="false"] { color: rgba(245, 245, 247, .45); }
-.icon-btn .slash { display: none; }
-.icon-btn[aria-pressed="false"] .slash { display: block; }
-.icon-btn[aria-pressed="false"] .wave { display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .icon-btn:hover { background: rgba(255, 255, 255, .08); }
-}
 
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
@@ -415,7 +393,8 @@ section[id] { scroll-margin-top: 72px; }
   background: #0c0f14;
   border-bottom: 1px solid var(--line);
 }
-.card-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.card-media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .2s var(--ease-out); }
+.card-media.pressing video { transform: scale(.955); }
 .media-tag {
   position: absolute;
   top: 12px;
@@ -460,7 +439,7 @@ section[id] { scroll-margin-top: 72px; }
   border: 1px solid rgba(255, 255, 255, .18);
   transition: transform .2s var(--ease-out), background-color .2s ease;
 }
-.media-open:active .expand { transform: scale(.9); }
+.card-media.pressing .expand { transform: scale(.84); }
 @media (hover: hover) and (pointer: fine) {
   .media-open:hover .expand { transform: scale(1.1); background: rgba(7, 9, 12, .72); }
 }
@@ -480,18 +459,19 @@ section[id] { scroll-margin-top: 72px; }
   overflow: hidden;
   box-shadow: 0 40px 120px rgba(0, 0, 0, .72), 0 0 0 1px rgba(255, 255, 255, .14), 0 0 90px rgba(255, 190, 80, .08);
 }
-.lightbox[open] { animation: lightboxIn .34s var(--ease-out); }
 .lightbox[open]::backdrop {
   background: rgba(4, 5, 8, .78);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
-  animation: backdropIn .34s ease;
+  animation: backdropIn .38s ease;
 }
-@keyframes lightboxIn {
-  from { opacity: 0; transform: scale(.93); }
-}
+.lightbox.closing { pointer-events: none; }
+.lightbox.closing::backdrop { animation: backdropOut .34s ease forwards; }
 @keyframes backdropIn {
   from { opacity: 0; }
+}
+@keyframes backdropOut {
+  to { opacity: 0; }
 }
 .lightbox-frame { position: relative; margin: 0; background: #0c0f14; }
 .lightbox-frame video {
@@ -538,6 +518,8 @@ section[id] { scroll-margin-top: 72px; }
   background: linear-gradient(to top, rgba(4, 6, 10, .88), rgba(4, 6, 10, .45) 55%, transparent);
   pointer-events: none;
 }
+.lightbox[open] .lightbox-cap, .lightbox[open] .lightbox-close { animation: capIn .28s ease .2s both; }
+@keyframes capIn { from { opacity: 0; } }
 .lightbox-cap a { pointer-events: auto; }
 .lightbox-titles { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .lightbox-code {
@@ -782,9 +764,13 @@ section[id] { scroll-margin-top: 72px; }
   .panel.active { animation: none; }
   .seg.ready .seg-thumb { transition: background-color .25s ease, transform .3s ease, width .3s ease; }
   .card:hover, .card:active { transform: none; }
-  .btn:active, .icon-btn:active { transform: none; }
-  .media-open:active .expand { transform: none; }
-  .lightbox[open], .lightbox[open]::backdrop { animation: backdropIn .25s ease; }
+  .btn:active { transform: none; }
+  .card-media video, .card-media .expand { transition: none; }
+  .card-media.pressing video, .card-media.pressing .expand { transform: none; }
+  .lightbox[open] { animation: backdropIn .22s ease; }
+  .lightbox[open]::backdrop { animation: backdropIn .22s ease; }
+  .lightbox[open] .lightbox-cap, .lightbox[open] .lightbox-close { animation: capIn .18s ease both; }
+  .lightbox.closing::backdrop { animation: backdropOut .18s ease forwards; }
   .lightbox-close:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
