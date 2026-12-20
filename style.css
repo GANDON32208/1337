@@ -86,12 +86,6 @@ section[id] { scroll-margin-top: 72px; }
 /* ---------- Logo ---------- */
 .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 .logo { display: block; width: 100%; height: auto; overflow: visible; }
-.logo text { font-family: Impact, "Arial Narrow", "Franklin Gothic Heavy", "Haettenschweiler", "Roboto Condensed", system-ui, sans-serif; font-weight: 900; font-size: 34px; }
-.logo .l-shadow { fill: #4a0f0b; }
-.logo .l-word { fill: url(#hd-cream); stroke: #170906; stroke-width: 3; paint-order: stroke fill; stroke-linejoin: round; }
-.logo .l-ribbon { fill: url(#hd-ribbon); stroke: #170906; stroke-width: 3.5; stroke-linejoin: round; }
-.logo .l-ribbon-line { fill: none; stroke: #2a120c; stroke-width: 1.4; opacity: .5; }
-.logo .l-sub { fill: #2a120c; }
 .logo-nav { width: clamp(136px, 13vw, 168px); filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .5)); }
 
 /* ---------- Nav ---------- */
