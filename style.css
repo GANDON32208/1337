@@ -122,12 +122,34 @@ section[id] { scroll-margin-top: 72px; }
 
 /* ---------- Hero ---------- */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 18px;
-  font-size: .78rem;
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: rgba(245, 245, 247, .68);
+}
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--yellow);
+  box-shadow: 0 0 12px rgba(255, 214, 10, .55);
+}
+.eyebrow-no { font-family: var(--mono); font-weight: 700; letter-spacing: .04em; color: var(--yellow); }
+.eyebrow-no::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 1px;
+  margin-left: 10px;
+  vertical-align: middle;
+  background: rgba(255, 255, 255, .3);
 }
 
 /* Opening view: real in-game fleet over the planet */
@@ -170,6 +192,80 @@ section[id] { scroll-margin-top: 72px; }
 }
 @keyframes heroIn {
   from { opacity: 0; transform: scale(1.05); }
+}
+
+/* Living opening view: drifting stardust + pulsing nebula, horizon and engine glows */
+.hero-fx { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fx-stars {
+  position: absolute;
+  inset: -14%;
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.fx-stars-far {
+  background-image:
+    radial-gradient(1.2px 1.2px at 22px 34px, rgba(255, 255, 255, .85), transparent 100%),
+    radial-gradient(1px 1px at 118px 76px, rgba(210, 225, 255, .7), transparent 100%),
+    radial-gradient(1.4px 1.4px at 190px 148px, rgba(255, 236, 210, .8), transparent 100%);
+  background-size: 260px 220px, 190px 170px, 310px 250px;
+  opacity: .55;
+  animation: starDrift 85s linear infinite alternate;
+}
+.fx-stars-near {
+  background-image:
+    radial-gradient(1.8px 1.8px at 60px 90px, rgba(255, 255, 255, .9), transparent 100%),
+    radial-gradient(1.5px 1.5px at 210px 40px, rgba(200, 225, 255, .8), transparent 100%);
+  background-size: 420px 360px, 360px 300px;
+  opacity: .45;
+  animation: starDrift 55s linear infinite alternate-reverse;
+}
+@keyframes starDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-5%, -3%, 0); }
+}
+.fx-glow {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.fx-glow-nebula {
+  right: -12vmax;
+  top: -22vmax;
+  width: 78vmax;
+  height: 54vmax;
+  background: radial-gradient(closest-side, rgba(255, 170, 70, .22), rgba(255, 120, 30, .08) 46%, transparent 74%);
+  animation: glowPulse 10s ease-in-out infinite alternate;
+}
+.fx-glow-horizon {
+  left: 50%;
+  bottom: -22vmax;
+  width: 120vmax;
+  height: 42vmax;
+  margin-left: -60vmax;
+  background: radial-gradient(closest-side, rgba(70, 255, 205, .18), rgba(40, 170, 150, .07) 48%, transparent 76%);
+  animation: glowPulse 7s ease-in-out -2.5s infinite alternate;
+}
+.fx-glow-engines {
+  left: 63%;
+  top: 51%;
+  width: 28vmax;
+  height: 16vmax;
+  margin: -8vmax 0 0 -14vmax;
+  background: radial-gradient(closest-side, rgba(255, 205, 90, .26), rgba(255, 150, 40, .1) 46%, transparent 74%);
+  animation: enginePulse 3.2s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+@keyframes enginePulse {
+  0%, 100% { opacity: .5; }
+  18% { opacity: .95; }
+  34% { opacity: .65; }
+  55% { opacity: 1; }
+  72% { opacity: .58; }
 }
 
 .hero-inner { position: relative; z-index: 1; width: min(1000px, 100% - 48px); text-align: center; }
@@ -251,6 +347,17 @@ section[id] { scroll-margin-top: 72px; }
 
 /* ---------- Sections ---------- */
 .section { position: relative; padding-block: clamp(88px, 12vw, 168px); }
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(1120px, 100% - 48px);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .11) 10%, rgba(255, 255, 255, .11) 46%, rgba(255, 214, 10, .7) 50%, rgba(255, 255, 255, .11) 54%, rgba(255, 255, 255, .11) 90%, transparent);
+  pointer-events: none;
+}
 .section-head { max-width: 760px; margin-bottom: clamp(40px, 6vw, 72px); }
 .section-head.center { margin-inline: auto; text-align: center; }
 .h2 {
@@ -721,6 +828,8 @@ section[id] { scroll-margin-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero .lede, .hero .actions, .hero-logo, .hero-tag, .hero-bg { animation: none; }
+  .fx-stars, .fx-glow { animation: none; }
+  .fx-glow-engines { opacity: .7; }
   .reveal { translate: none; transition: opacity .35s ease var(--d, 0ms); }
   .word { translate: none; transition: opacity .35s ease var(--d, 0ms); }
   .word.accent { translate: none; }
