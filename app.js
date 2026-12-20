@@ -20,14 +20,31 @@
 
   // Nav material + opening-screen parallax
   const nav = document.getElementById('nav');
+  const navLinks = [...document.querySelectorAll('.nav-links a')]
+    .map((a) => ({ a, sec: document.querySelector(a.getAttribute('href')) }))
+    .filter((item) => item.sec);
   const heroInner = document.querySelector('.hero-inner');
   const heroBg = document.querySelector('.hero-bg img');
   let ticking = false;
+  let activeNav = null;
+
+  function updateActiveNav() {
+    const line = innerHeight * 0.35;
+    let active = null;
+    for (const item of navLinks) {
+      if (item.sec.getBoundingClientRect().top <= line) active = item;
+    }
+    if (active === activeNav) return;
+    activeNav?.a.removeAttribute('aria-current');
+    active?.a.setAttribute('aria-current', 'true');
+    activeNav = active;
+  }
 
   function onScroll() {
     ticking = false;
     const y = scrollY;
     nav.classList.toggle('scrolled', y > 40);
+    updateActiveNav();
     if (reduce.matches) return;
     const p = Math.min(y / innerHeight, 1);
     heroInner.style.transform = `translate3d(0,${(p * 70).toFixed(1)}px,0)`;
