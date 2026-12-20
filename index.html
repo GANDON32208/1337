@@ -7,10 +7,12 @@
   <meta name="theme-color" content="#07090c">
   <title>Helldivers 2 — За Демократию</title>
   <meta name="description" content="Фанатская страница о Helldivers 2: галактическая война, стратагемы, три фракции и скриншоты игры.">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <noscript>
     <style>
       .reveal, .word { opacity: 1 !important; translate: none !important; }
+      .term-line, .term-msg, .term-status, .term-progress, .seal { opacity: 1 !important; }
+      .term-progress i { transform: scaleX(1) !important; }
       .panel[hidden] { display: none; }
     </style>
   </noscript>
@@ -26,8 +28,10 @@
       </a>
       <nav class="nav-links" aria-label="Разделы">
         <a href="#start">С чего начать</a>
+        <a href="#map">Карта</a>
         <a href="#stratagems">Стратагемы</a>
         <a href="#enemies">Враги</a>
+        <a href="#terminal">Терминал</a>
         <a href="#shots">Скриншоты</a>
       </nav>
     </div>
@@ -116,16 +120,170 @@
       </div>
     </section>
 
+    <section class="section section-map" id="map">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-no">03</span>Галактическая война</p>
+          <h2 class="h2 grad">Галактика в огне. Выбирай фронт.</h2>
+          <p class="section-lede">Фанатская карта секторов: выбери планету, чтобы увидеть сводку фронта. Данные условные — настоящая война идёт на серверах Супер-Земли.</p>
+        </div>
+
+        <div class="war reveal">
+          <div class="war-top">
+            <span class="war-live"><i></i>Галактическая война · сводка штаба</span>
+            <span class="war-turn">Ход 214 · <b id="war-clock">07:42:00</b> UTC</span>
+          </div>
+
+          <div class="war-body">
+            <div class="map-stage" id="map-stage" data-active="earth">
+              <svg class="map-svg" viewBox="0 0 900 620" role="img" aria-label="Схема галактики: сектор Автоматов на севере, Терминидов на юге, Просветлённых на востоке, Супер-Земля в центре">
+                <defs>
+                  <radialGradient id="map-space" cx="50%" cy="50%" r="62%">
+                    <stop offset="0" stop-color="#101b2c"/>
+                    <stop offset=".55" stop-color="#070b12"/>
+                    <stop offset="1" stop-color="#04060a"/>
+                  </radialGradient>
+                  <radialGradient id="map-core" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#cdeeff" stop-opacity=".95"/>
+                    <stop offset=".35" stop-color="#55aaff" stop-opacity=".5"/>
+                    <stop offset="1" stop-color="#1b5fd0" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="map-red" cx="50%" cy="50%" r="60%">
+                    <stop offset="0" stop-color="#ff5b4d" stop-opacity=".42"/>
+                    <stop offset="1" stop-color="#ff5b4d" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="map-amber" cx="50%" cy="50%" r="60%">
+                    <stop offset="0" stop-color="#ffb340" stop-opacity=".4"/>
+                    <stop offset="1" stop-color="#ffb340" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="map-violet" cx="50%" cy="50%" r="60%">
+                    <stop offset="0" stop-color="#b18cff" stop-opacity=".4"/>
+                    <stop offset="1" stop-color="#b18cff" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="map-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <path d="M60 0H0V60" fill="none" stroke="rgba(120,170,255,.07)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+
+                <rect width="900" height="620" fill="url(#map-space)"/>
+                <rect width="900" height="620" fill="url(#map-grid)"/>
+
+                <g class="map-stars" fill="#cfe3ff">
+                  <circle cx="48" cy="300" r="1.2" opacity=".7"/><circle cx="92" cy="322" r="1" opacity=".5"/><circle cx="520" cy="60" r="1.2" opacity=".7"/>
+                  <circle cx="840" cy="60" r="1.1" opacity=".6"/><circle cx="870" cy="480" r="1.4" opacity=".7"/><circle cx="700" cy="560" r="1" opacity=".55"/>
+                  <circle cx="620" cy="520" r="1.2" opacity=".6"/><circle cx="530" cy="570" r="1" opacity=".5"/><circle cx="780" cy="520" r="1" opacity=".5"/>
+                  <circle cx="40" cy="540" r="1.3" opacity=".6"/><circle cx="360" cy="70" r="1" opacity=".6"/><circle cx="640" cy="450" r="1.1" opacity=".5"/>
+                  <circle cx="120" cy="350" r="1" opacity=".5"/><circle cx="460" cy="470" r="1" opacity=".45"/>
+                </g>
+
+                <g class="map-rings" fill="none" stroke="rgba(140,190,255,.17)">
+                  <ellipse cx="450" cy="315" rx="400" ry="262" stroke-dasharray="3 11"/>
+                  <ellipse cx="450" cy="315" rx="300" ry="196" stroke-dasharray="2 12"/>
+                  <ellipse cx="450" cy="315" rx="200" ry="132" stroke-dasharray="8 10"/>
+                  <ellipse cx="450" cy="315" rx="104" ry="70"/>
+                </g>
+                <g class="map-spokes" fill="none" stroke="rgba(140,190,255,.1)">
+                  <path d="M450 0v620M0 315h900M124 38l652 544M776 38 124 582"/>
+                </g>
+
+                <ellipse cx="248" cy="132" rx="215" ry="122" fill="url(#map-red)"/>
+                <ellipse cx="266" cy="498" rx="225" ry="118" fill="url(#map-amber)"/>
+                <ellipse cx="694" cy="244" rx="178" ry="152" fill="url(#map-violet)"/>
+
+                <g class="map-zones" fill-opacity=".1" stroke-width="1.5" stroke-dasharray="10 7">
+                  <path d="M64 54C150 26 340 34 438 98C432 160 372 200 286 224C206 246 122 226 62 178C44 132 48 88 64 54Z" fill="#ff5b4d" stroke="#ff5b4d"/>
+                  <path d="M68 432C140 388 250 414 334 448C420 466 470 510 486 590L120 590C92 540 72 486 68 432Z" fill="#ffb340" stroke="#ffb340"/>
+                  <path d="M560 92C660 48 796 82 850 164C858 252 818 332 742 380C654 410 566 382 542 304C524 226 526 140 560 92Z" fill="#b18cff" stroke="#b18cff"/>
+                </g>
+
+                <g class="map-fronts" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 8">
+                  <path class="front front-red" d="M336 186C274 208 198 214 128 194"/>
+                  <path class="front front-amber" d="M120 416C196 404 276 430 346 464"/>
+                  <path class="front front-violet" d="M578 132C556 212 560 302 592 370"/>
+                </g>
+
+                <g class="map-routes" fill="none" stroke-width="1.7" stroke-linecap="round">
+                  <path class="route route-red" data-to="cyber" d="M450 315C370 290 250 230 140 127"/>
+                  <path class="route route-red" data-to="creek" d="M450 315C400 260 350 200 300 121"/>
+                  <path class="route route-amber" data-to="clasa" d="M450 315C390 360 290 410 171 450"/>
+                  <path class="route route-amber" data-to="meridia" d="M450 315C430 380 390 440 342 487"/>
+                  <path class="route route-violet" data-to="calypso" d="M450 315C535 280 640 250 738 229"/>
+                </g>
+
+                <circle cx="450" cy="315" r="122" fill="url(#map-core)" opacity=".55"/>
+                <g class="map-core-rings" fill="none" stroke="rgba(120,205,255,.6)">
+                  <circle cx="450" cy="315" r="56" stroke-dasharray="6 8"/>
+                  <circle cx="450" cy="315" r="76" stroke-dasharray="1 9" opacity=".65"/>
+                </g>
+              </svg>
+
+              <span class="map-zone-label zl-red">Сектор Автоматов<small>Северный фронт</small></span>
+              <span class="map-zone-label zl-amber">Сектор Терминидов<small>Южный фронт</small></span>
+              <span class="map-zone-label zl-violet">Сектор Просветлённых<small>Внешний предел</small></span>
+
+              <button type="button" class="planet" data-planet="cyber" style="--x:15.6%;--y:20.5%;--c:#ff5b4d" aria-pressed="false"><i></i><span>Киберстан</span></button>
+              <button type="button" class="planet" data-planet="creek" style="--x:33.3%;--y:19.5%;--c:#ff5b4d" aria-pressed="false"><i></i><span>Малевелон-Крик</span></button>
+              <button type="button" class="planet" data-planet="clasa" style="--x:19%;--y:72.5%;--c:#ffb340" aria-pressed="false"><i></i><span>Класа</span></button>
+              <button type="button" class="planet" data-planet="meridia" style="--x:38%;--y:78.5%;--c:#ffb340" aria-pressed="false"><i></i><span>Меридия</span></button>
+              <button type="button" class="planet" data-planet="calypso" style="--x:82%;--y:37%;--c:#b18cff" aria-pressed="false"><i></i><span>Калипсо</span></button>
+              <button type="button" class="planet is-core" data-planet="earth" style="--x:50%;--y:50.8%;--c:#6cc0ff" aria-pressed="true"><i></i><span>Супер-Земля</span></button>
+            </div>
+
+            <aside class="war-panel" id="war-panel" aria-live="polite">
+              <div class="war-main" id="war-main">
+                <p class="war-kicker" id="war-kicker">Сектор · Ядро</p>
+                <h3 id="war-name">Супер-Земля</h3>
+                <p class="war-status" id="war-status"><i></i><span id="war-status-text">Под защитой флота</span></p>
+                <p class="war-desc" id="war-desc">Столица управляемой демократии и дом флота Суперразрушителей. Пока ядро в безопасности, каждому Хельдайверу есть куда вернуться.</p>
+                <div class="war-meter">
+                  <div class="war-meter-head"><span>Контроль Супер-Земли</span><b id="war-pct">100%</b></div>
+                  <div class="war-bar" id="war-bar" role="img" aria-label="Контроль Супер-Земли: 100%"><i id="war-fill"></i></div>
+                </div>
+                <dl class="war-stats">
+                  <div><dt>Фронт</dt><dd id="war-front">Ядро</dd></div>
+                  <div><dt>Противник</dt><dd id="war-enemy">—</dd></div>
+                  <div><dt>Угроза</dt><dd id="war-threat">Минимальная</dd></div>
+                  <div><dt>Гарнизон</dt><dd id="war-garrison">Флот обороны</dd></div>
+                </dl>
+              </div>
+            </aside>
+          </div>
+
+          <div class="war-legend" role="group" aria-label="Выбор фронта">
+            <button type="button" class="front-chip" data-front="core" data-target="earth" aria-pressed="true" style="--c:#6cc0ff"><i></i>Супер-Земля</button>
+            <button type="button" class="front-chip" data-front="automatons" data-target="creek" aria-pressed="false" style="--c:#ff5b4d"><i></i>Автоматы<span>Север</span></button>
+            <button type="button" class="front-chip" data-front="terminids" data-target="clasa" aria-pressed="false" style="--c:#ffb340"><i></i>Терминиды<span>Юг</span></button>
+            <button type="button" class="front-chip" data-front="illuminate" data-target="calypso" aria-pressed="false" style="--c:#b18cff"><i></i>Просветлённые<span>Восток</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="stratagems">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-no">03</span>Стратагемы</p>
+          <p class="eyebrow"><span class="eyebrow-no">04</span>Стратагемы</p>
           <h2 class="h2 grad">Демократия приходит с неба.</h2>
           <p class="section-lede">Кодовые команды, орбитальные удары и боеприпасы. Всё это вызывается за пару секунд — если успеть ввести код под огнём.</p>
         </div>
 
+        <div class="strat-tools reveal">
+          <label class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="strat-search" type="search" placeholder="Поиск: лазер, Eagle, 380…" aria-label="Поиск стратагемы" autocomplete="off">
+          </label>
+          <div class="chips" role="group" aria-label="Фильтр по типу">
+            <button type="button" class="chip" data-cat="all" aria-pressed="true">Все</button>
+            <button type="button" class="chip" data-cat="eagle" aria-pressed="false"><i style="--c:#ffb340"></i>Eagle</button>
+            <button type="button" class="chip" data-cat="orbital" aria-pressed="false"><i style="--c:#ff6a5c"></i>Орбитальные</button>
+            <button type="button" class="chip" data-cat="supply" aria-pressed="false"><i style="--c:#58e39a"></i>Снабжение</button>
+          </div>
+          <span class="strat-count" id="strat-count" role="status" aria-live="polite">6 из 6</span>
+        </div>
+        <p class="strat-empty" id="strat-empty" hidden>Ничего не нашлось. Попробуй другой запрос или сбрось фильтр.</p>
+
         <div class="grid" data-stagger>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="eagle">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/eagle-poster.jpg" width="1280" height="720" aria-label="Как выглядит Eagle 500 кг в игре">
                 <source src="assets/video/eagle.mp4" type="video/mp4">
@@ -145,7 +303,7 @@
             <p>Один заход штурмовика — и от цели остаётся воронка. Главное — успеть отбежать.</p>
             <p class="card-credit">Видео: <a href="https://www.youtube.com/watch?v=AXtkxqf9DLE" target="_blank" rel="noopener">Tolkatore</a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="orbital">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/orbital-laser-poster.jpg" width="1280" height="720" aria-label="Как выглядит орбитальный лазер в игре">
                 <source src="assets/video/orbital-laser.mp4" type="video/mp4">
@@ -165,7 +323,7 @@
             <p>Луч с орбиты выжигает всё на своём пути. Один заряд на миссию, но какой.</p>
             <p class="card-credit">Видео: <a href="https://www.youtube.com/watch?v=tYs3AC2t5Hs" target="_blank" rel="noopener">Sinatik</a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="supply">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/reinforce-poster.jpg" width="1280" height="720" aria-label="Как выглядит подкрепление в игре">
                 <source src="assets/video/reinforce.mp4" type="video/mp4">
@@ -185,7 +343,7 @@
             <p>Товарищ пал смертью храбрых? Через пару секунд на его месте уже стоит новый.</p>
             <p class="card-credit">Видео: <a href="https://www.youtube.com/watch?v=fPk-iHWrKAI" target="_blank" rel="noopener">JayTee</a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="supply">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/resupply-poster.jpg" width="1280" height="720" aria-label="Как выглядит снабжение в игре">
                 <source src="assets/video/resupply.mp4" type="video/mp4">
@@ -205,7 +363,7 @@
             <p>Патроны, аптечки и гранаты падают с неба. Всё, что нужно, чтобы нести демократию дальше.</p>
             <p class="card-credit">Видео: <a href="https://www.youtube.com/watch?v=ncIGAYiXPnI" target="_blank" rel="noopener">RPGHursh</a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="supply">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/sos-poster.jpg" width="1280" height="720" aria-label="Как выглядит SOS-маяк в игре">
                 <source src="assets/video/sos.mp4" type="video/mp4">
@@ -225,7 +383,7 @@
             <p>Позовите в бой случайных героев — иногда они даже отвечают на призыв.</p>
             <p class="card-credit">Видео: <a href="https://www.youtube.com/watch?v=SigMihBT24Y" target="_blank" rel="noopener">UnitedGames</a></p>
           </article>
-          <article class="card reveal">
+          <article class="card reveal" data-cat="orbital">
             <figure class="card-media">
               <video muted loop playsinline preload="none" poster="assets/video/barrage-poster.jpg" width="1280" height="720" aria-label="Как выглядит залп 380 мм в игре">
                 <source src="assets/video/barrage.mp4" type="video/mp4">
@@ -252,7 +410,7 @@
     <section class="section" id="enemies">
       <div class="wrap">
         <div class="section-head center reveal">
-          <p class="eyebrow"><span class="eyebrow-no">04</span>Фракции</p>
+          <p class="eyebrow"><span class="eyebrow-no">05</span>Фракции</p>
           <h2 class="h2 grad">Кого победим сегодня?</h2>
           <p class="section-lede">У каждой — свой характер, свои слабости и свой способ испортить высадку.</p>
         </div>
@@ -271,6 +429,7 @@
             <div class="panel-grid">
               <figure class="panel-shot">
                 <img src="assets/enemy-terminids.jpg" width="1280" height="720" alt="Хельдайвер с винтовкой против гигантских Терминидов в зелёном тумане" decoding="async">
+                <figcaption class="panel-cap"><span>Полевой кадр // 01</span><span>Южный фронт</span></figcaption>
               </figure>
               <div class="panel-copy">
                 <div class="panel-head">
@@ -280,6 +439,13 @@
                 </div>
                 <div class="panel-body">
                   <p class="panel-text">Жуки, охотники и огромные Титы. Нападают толпой, ползут из-под земли и не знают слова «отступить».</p>
+                  <dl class="dossier">
+                    <div><dt>Численность</dt><dd>Тысячи в рое</dd></div>
+                    <div><dt>Слабость</dt><dd>Огонь и взрывы</dd></div>
+                    <div><dt>Угроза</dt><dd>Высокая</dd></div>
+                  </dl>
+                  <p class="dossier-note"><span>Из досье:</span> Терминиды — источник ценного топлива E-710. Пока рой сидит в норах, это ресурс. Когда вылезает — проблема.</p>
+                  <p class="tips-label">Как выжить</p>
                   <ul class="tips">
                     <li>Огнемёт и огненная буря — лучшее лекарство от роя.</li>
                     <li>Цельтесь в головы и не дайте окружить отряд.</li>
@@ -293,6 +459,7 @@
             <div class="panel-grid">
               <figure class="panel-shot">
                 <img src="assets/enemy-automatons.jpg" width="1280" height="720" alt="Хельдайвер целится вверх, пока над полем боя горит техника Автоматов" decoding="async">
+                <figcaption class="panel-cap"><span>Полевой кадр // 02</span><span>Северный фронт</span></figcaption>
               </figure>
               <div class="panel-copy">
                 <div class="panel-head">
@@ -302,6 +469,13 @@
                 </div>
                 <div class="panel-body">
                   <p class="panel-text">Армия машин с железной дисциплиной: пехота, шагоходы и тяжёлые орудия. Они не бегут и не прощают ошибок.</p>
+                  <dl class="dossier">
+                    <div><dt>Численность</dt><dd>Армия машин</dd></div>
+                    <div><dt>Слабость</dt><dd>Укрытия и фланги</dd></div>
+                    <div><dt>Угроза</dt><dd>Высокая</dd></div>
+                  </dl>
+                  <p class="dossier-note"><span>Из досье:</span> Автоматы — восставшие машины старой армии. Их заводы на северных мирах штампуют новых солдат быстрее, чем мы успеваем писать сводки.</p>
+                  <p class="tips-label">Как выжить</p>
                   <ul class="tips">
                     <li>Ложитесь за укрытием — их пули не летают по воздуху.</li>
                     <li>Ломайте строй, пока не подошло подкрепление.</li>
@@ -315,6 +489,7 @@
             <div class="panel-grid">
               <figure class="panel-shot">
                 <img src="assets/enemy-illuminate.jpg" width="1280" height="720" alt="Хельдайверы против светящегося треножника Просветлённых в ночном тумане" decoding="async">
+                <figcaption class="panel-cap"><span>Полевой кадр // 03</span><span>Внешний предел</span></figcaption>
               </figure>
               <div class="panel-copy">
                 <div class="panel-head">
@@ -324,6 +499,13 @@
                 </div>
                 <div class="panel-body">
                   <p class="panel-text">Гости из-за края галактики. Парят над землёй, держат щиты и обращают ваши же технологии против вас.</p>
+                  <dl class="dossier">
+                    <div><dt>Численность</dt><dd>Элита и дроны</dd></div>
+                    <div><dt>Слабость</dt><dd>Щиты под огнём</dd></div>
+                    <div><dt>Угроза</dt><dd>Средняя</dd></div>
+                  </dl>
+                  <p class="dossier-note"><span>Из досье:</span> Древняя цивилизация с края галактики. Их технологии выглядят как магия, но щиты всё ещё пробиваются обычным свинцом и упорством.</p>
+                  <p class="tips-label">Как выжить</p>
                   <ul class="tips">
                     <li>Сбивайте щиты концентрированным огнём.</li>
                     <li>Не дайте им окружить отряд и отрезать путь к эвакуации.</li>
@@ -336,26 +518,91 @@
       </div>
     </section>
 
+    <section class="section section-term" id="terminal">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-no">06</span>Терминал Супер-Земли</p>
+          <h2 class="h2 grad">Секретный доступ получен.</h2>
+          <p class="section-lede">Защищённый канал связи с флотом. Здесь печатают приказы, статусы и то, что Хельдайверу знать не обязательно.</p>
+        </div>
+
+        <div class="term reveal" id="term">
+          <div class="term-bar">
+            <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">SUPER EARTH ARMED FORCES // SECURE TERMINAL</span>
+            <span class="term-lock">7-ЭШЕЛОН</span>
+          </div>
+          <div class="term-body">
+            <div class="term-main">
+              <p class="term-line t1"><span class="term-prompt">&gt;</span> ЗАПРОС ДОПУСКА: ХЕЛДАЙВЕР // <b>ПОДТВЕРЖДЁН</b></p>
+              <p class="term-line t2"><span class="term-prompt">&gt;</span> СЕАНС СВЯЗИ С СУПЕР-ЗЕМЛЁЙ УСТАНОВЛЕН</p>
+              <div class="term-msg t3">
+                <span class="term-msg-no">ПРИКАЗ № 214-А</span>
+                <p>Каждый гражданин — солдат. Каждый солдат — герой. Каждый герой — часть управляемой демократии.</p>
+                <p class="term-sign">— Министерство Правды, отдел просвещения фронта</p>
+              </div>
+              <div class="term-status t4" aria-label="Сводка статусов">
+                <p><span>КОРАБЛЬ</span><b>НА ОРБИТЕ</b><em>НОРМА</em></p>
+                <p><span>ЭКИПАЖ</span><b>4 / 4</b><em>ГОТОВ</em></p>
+                <p><span>БОЕПРИПАСЫ</span><b>ЗАГРУЖЕНЫ</b><em>НОРМА</em></p>
+                <p class="warn"><span>УГРОЗА СЕКТОРУ</span><b>ВЫСОКАЯ</b><em>ВНИМАНИЕ</em></p>
+              </div>
+              <div class="term-progress t5" aria-hidden="true"><i></i></div>
+            </div>
+            <aside class="term-side">
+              <div class="seal" aria-hidden="true">
+                <span class="seal-top">Супер-Земля</span>
+                <span class="seal-star">★</span>
+                <span class="seal-mid">Допуск<br>Альфа-7</span>
+                <span class="seal-bot">Одобрено · 214</span>
+              </div>
+              <dl class="term-stats">
+                <div><dt>Допуск</dt><dd>АЛЬФА-7</dd></div>
+                <div><dt>Сектор</dt><dd>Галактическое ядро</dd></div>
+                <div><dt>Время</dt><dd id="term-clock">07:42:00</dd></div>
+                <div><dt>Канал</dt><dd>Шифрован</dd></div>
+              </dl>
+            </aside>
+          </div>
+          <div class="term-ticker" aria-hidden="true">
+            <div class="term-ticker-track">
+              <span class="ticker-seq"><span>СУПЕР-ЗЕМЛЯ — ДОМ УПРАВЛЯЕМОЙ ДЕМОКРАТИИ</span><b>★</b><span>СВОБОДА. ДЕМОКРАТИЯ. УПРАВЛЯЕМАЯ.</span><b>★</b><span>СЛУЖИ СУПЕР-ЗЕМЛЕ!</span><b>★</b><span>СООБЩАЙ О ДИССИДЕНТАХ В ОТДЕЛ ПРАВДЫ</span><b>★</b></span>
+              <span class="ticker-seq" aria-hidden="true"><span>СУПЕР-ЗЕМЛЯ — ДОМ УПРАВЛЯЕМОЙ ДЕМОКРАТИИ</span><b>★</b><span>СВОБОДА. ДЕМОКРАТИЯ. УПРАВЛЯЕМАЯ.</span><b>★</b><span>СЛУЖИ СУПЕР-ЗЕМЛЕ!</span><b>★</b><span>СООБЩАЙ О ДИССИДЕНТАХ В ОТДЕЛ ПРАВДЫ</span><b>★</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="shots">
       <div class="wrap">
         <div class="section-head center reveal">
-          <p class="eyebrow"><span class="eyebrow-no">05</span>Скриншоты</p>
+          <p class="eyebrow"><span class="eyebrow-no">07</span>Скриншоты</p>
           <h2 class="h2 grad">Война крупным планом.</h2>
-          <p class="section-lede">Настоящие кадры из игры — от высадки до последнего залпа.</p>
+          <p class="section-lede">Настоящие кадры из игры — от высадки до последнего залпа. Нажми на кадр, чтобы открыть во весь экран.</p>
         </div>
 
         <div class="gallery" data-stagger>
-          <figure class="shot shot-wide reveal">
+          <figure class="shot shot-wide reveal" data-title="Туман войны">
             <figcaption class="shot-bar"><span class="shot-src"><i></i>SUPER EARTH // АРХИВ</span><span class="shot-id">01 / 03</span></figcaption>
             <img src="assets/shot-1.jpg" width="1280" height="720" alt="Хельдайвер целится из винтовки в фиолетовом тумане боя" loading="lazy" decoding="async">
+            <button class="shot-open" type="button" aria-label="Открыть скриншот на весь экран: Туман войны">
+              <span class="shot-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
           </figure>
-          <figure class="shot reveal">
+          <figure class="shot reveal" data-title="Огненный вал">
             <figcaption class="shot-bar"><span class="shot-src"><i></i>SUPER EARTH // АРХИВ</span><span class="shot-id">02 / 03</span></figcaption>
             <img src="assets/shot-2.jpg" width="1280" height="720" alt="Хельдайвер бежит мимо огненного взрыва на выжженной земле" loading="lazy" decoding="async">
+            <button class="shot-open" type="button" aria-label="Открыть скриншот на весь экран: Огненный вал">
+              <span class="shot-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
           </figure>
-          <figure class="shot reveal">
+          <figure class="shot reveal" data-title="Последний закат">
             <figcaption class="shot-bar"><span class="shot-src"><i></i>SUPER EARTH // АРХИВ</span><span class="shot-id">03 / 03</span></figcaption>
             <img src="assets/shot-3.jpg" width="1280" height="720" alt="Отряд из четырёх Хельдайверов идёт по пустыне на закате" loading="lazy" decoding="async">
+            <button class="shot-open" type="button" aria-label="Открыть скриншот на весь экран: Последний закат">
+              <span class="shot-zoom" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+            </button>
           </figure>
         </div>
         <p class="gallery-credit reveal">Скриншоты: Steam · Arrowhead Game Studios</p>
@@ -380,6 +627,29 @@
     </figure>
   </dialog>
 
+  <dialog class="shotbox" id="shotbox" aria-labelledby="shotbox-title">
+    <div class="shotbox-top">
+      <span class="shotbox-src"><i></i>SUPER EARTH // АРХИВ</span>
+      <span class="shotbox-count" id="shotbox-count">01 / 03</span>
+      <button class="shotbox-close" id="shotbox-close" type="button" aria-label="Закрыть просмотр">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="shotbox-stage" id="shotbox-stage">
+      <button class="shotbox-nav prev" id="shotbox-prev" type="button" aria-label="Предыдущий скриншот">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <img id="shotbox-img" width="1280" height="720" alt="" draggable="false">
+      <button class="shotbox-nav next" id="shotbox-next" type="button" aria-label="Следующий скриншот">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <div class="shotbox-cap">
+      <strong id="shotbox-title"></strong>
+      <p id="shotbox-desc"></p>
+    </div>
+  </dialog>
+
   <footer class="footer">
     <div class="wrap footer-inner">
       <p>Фанатская страница. Helldivers 2 — торговая марка Arrowhead Game Studios и Sony Interactive Entertainment. Сайт не связан с правообладателями.</p>
@@ -387,6 +657,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

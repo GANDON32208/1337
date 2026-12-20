@@ -242,4 +242,192 @@
     lbVideo.load();
     if (!reduce.matches) visibleClips.forEach((v) => v.play().catch(() => {}));
   });
+
+  // UTC clocks (war header + terminal)
+  const clocks = [document.getElementById('war-clock'), document.getElementById('term-clock')].filter(Boolean);
+  if (clocks.length) {
+    const tick = () => {
+      const d = new Date();
+      const t = [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+      clocks.forEach((el) => { el.textContent = t; });
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  // Galactic war map
+  const mapStage = document.getElementById('map-stage');
+  if (mapStage) {
+    const PLANETS = {
+      earth: { kicker: 'Сектор · Ядро', name: 'Супер-Земля', status: 'Под защитой флота', desc: 'Столица управляемой демократии и дом флота Суперразрушителей. Пока ядро в безопасности, каждому Хельдайверу есть куда вернуться.', pct: 100, front: 'Ядро', enemy: '—', threat: 'Минимальная', garrison: 'Флот обороны', color: '#6cc0ff', frontKey: 'core' },
+      creek: { kicker: 'Сектор Автоматов · Северный фронт', name: 'Малевелон-Крик', status: 'Бои идут', desc: 'Легендарная «Крик» — джунгли, туман и железная дисциплина Автоматов. Каждый клочок земли здесь отбивают заново.', pct: 37, front: 'Северный', enemy: 'Автоматы', threat: 'Высокая', garrison: '2 дивизии', color: '#ff5b4d', frontKey: 'automatons' },
+      cyber: { kicker: 'Сектор Автоматов · Северный фронт', name: 'Киберстан', status: 'Тотальная оборона', desc: 'Родной мир Автоматов и их главный заводской узел. Здесь каждый шаг стоит крови — но иначе эту войну не закончить.', pct: 8, front: 'Северный', enemy: 'Автоматы', threat: 'Критическая', garrison: 'Окружён', color: '#ff5b4d', frontKey: 'automatons' },
+      clasa: { kicker: 'Сектор Терминидов · Южный фронт', name: 'Класа', status: 'Контрнаступление', desc: 'Пыльные равнины и бесконечные норы. Класа — классика южного фронта: чем глубже входишь, тем громче шуршит земля.', pct: 62, front: 'Южный', enemy: 'Терминиды', threat: 'Высокая', garrison: '3 дивизии', color: '#ffb340', frontKey: 'terminids' },
+      meridia: { kicker: 'Сектор Терминидов · Южный фронт', name: 'Меридия', status: 'Угроза роя', desc: 'Планета-инкубатор, из которой рой лезет без конца. Один меткий залп здесь заменяет неделю пропаганды.', pct: 21, front: 'Южный', enemy: 'Терминиды', threat: 'Критическая', garrison: '1 дивизия', color: '#ffb340', frontKey: 'terminids' },
+      calypso: { kicker: 'Сектор Просветлённых · Внешний предел', name: 'Калипсо', status: 'Щит над городом', desc: 'Первый контакт с гостями из-за края галактики. Светящиеся треножники и щиты — проверка дисциплины отряда.', pct: 48, front: 'Внешний', enemy: 'Просветлённые', threat: 'Средняя', garrison: '2 дивизии', color: '#b18cff', frontKey: 'illuminate' },
+    };
+    const planetBtns = [...mapStage.querySelectorAll('.planet')];
+    const routes = [...mapStage.querySelectorAll('.route')];
+    const frontChips = [...document.querySelectorAll('.front-chip')];
+    const warPanel = document.getElementById('war-panel');
+    const warMain = document.getElementById('war-main');
+    const w = {
+      kicker: document.getElementById('war-kicker'), name: document.getElementById('war-name'),
+      status: document.getElementById('war-status-text'), desc: document.getElementById('war-desc'),
+      pct: document.getElementById('war-pct'), bar: document.getElementById('war-bar'), fill: document.getElementById('war-fill'),
+      front: document.getElementById('war-front'), enemy: document.getElementById('war-enemy'),
+      threat: document.getElementById('war-threat'), garrison: document.getElementById('war-garrison'),
+    };
+    let activePlanet = null;
+    function selectPlanet(id) {
+      const p = PLANETS[id];
+      if (!p || id === activePlanet) return;
+      activePlanet = id;
+      mapStage.dataset.active = id;
+      planetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.planet === id)));
+      routes.forEach((r) => r.classList.toggle('is-active', r.dataset.to === id));
+      frontChips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.front === p.frontKey)));
+      warPanel.style.setProperty('--c', p.color);
+      w.kicker.textContent = p.kicker;
+      w.name.textContent = p.name;
+      w.status.textContent = p.status;
+      w.desc.textContent = p.desc;
+      w.pct.textContent = p.pct + '%';
+      w.bar.setAttribute('aria-label', 'Контроль Супер-Земли: ' + p.pct + '%');
+      w.fill.style.setProperty('--p', (p.pct / 100).toFixed(2));
+      w.front.textContent = p.front;
+      w.enemy.textContent = p.enemy;
+      w.threat.textContent = p.threat;
+      w.garrison.textContent = p.garrison;
+      if (!reduce.matches) {
+        warMain.classList.remove('swapping');
+        void warMain.offsetWidth;
+        warMain.classList.add('swapping');
+      }
+    }
+    planetBtns.forEach((b) => b.addEventListener('click', () => selectPlanet(b.dataset.planet)));
+    frontChips.forEach((c) => c.addEventListener('click', () => selectPlanet(c.dataset.target)));
+    selectPlanet('earth');
+  }
+
+  // Stratagem search + category filter
+  const stratSearch = document.getElementById('strat-search');
+  if (stratSearch) {
+    const stratCards = [...document.querySelectorAll('.grid .card')];
+    const chips = [...document.querySelectorAll('.chips .chip')];
+    const stratCount = document.getElementById('strat-count');
+    const stratEmpty = document.getElementById('strat-empty');
+    const norm = (s) => s.toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, '');
+    let activeCat = 'all';
+    function applyStratFilter() {
+      const q = norm(stratSearch.value.trim());
+      let shown = 0;
+      stratCards.forEach((card) => {
+        const wasHidden = card.hidden;
+        const ok = (activeCat === 'all' || card.dataset.cat === activeCat) && (!q || norm(card.textContent).includes(q));
+        card.hidden = !ok;
+        if (ok) {
+          shown++;
+          if (wasHidden && !reduce.matches) {
+            card.classList.remove('filter-in');
+            void card.offsetWidth;
+            card.classList.add('filter-in');
+          }
+        }
+      });
+      stratCount.textContent = shown + ' из ' + stratCards.length;
+      stratEmpty.hidden = shown !== 0;
+    }
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      activeCat = chip.dataset.cat;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      applyStratFilter();
+    }));
+    stratSearch.addEventListener('input', applyStratFilter);
+    // Enter in search shouldn't reload anything; nothing to submit.
+  }
+
+  // Screenshot fullscreen viewer
+  const shotbox = document.getElementById('shotbox');
+  if (shotbox) {
+    const sbImg = document.getElementById('shotbox-img');
+    const sbTitle = document.getElementById('shotbox-title');
+    const sbDesc = document.getElementById('shotbox-desc');
+    const sbCount = document.getElementById('shotbox-count');
+    const sbStage = document.getElementById('shotbox-stage');
+    const sbPrev = document.getElementById('shotbox-prev');
+    const sbNext = document.getElementById('shotbox-next');
+    const sbClose = document.getElementById('shotbox-close');
+    const SB_EASE = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    const shots = [...document.querySelectorAll('.shot')].map((fig) => {
+      const img = fig.querySelector('img');
+      return { src: img.getAttribute('src'), desc: img.alt, title: fig.dataset.title || '' };
+    });
+    let shotIdx = 0;
+
+    function showShot(i, dir) {
+      shotIdx = (i + shots.length) % shots.length;
+      const s = shots[shotIdx];
+      sbImg.src = s.src;
+      sbImg.alt = s.desc;
+      sbTitle.textContent = s.title;
+      sbDesc.textContent = s.desc;
+      sbCount.textContent = String(shotIdx + 1).padStart(2, '0') + ' / ' + String(shots.length).padStart(2, '0');
+      if (dir && !reduce.matches) {
+        sbImg.animate([
+          { opacity: 0, transform: 'translateX(' + (dir * 56) + 'px) scale(.985)' },
+          { opacity: 1, transform: 'translateX(0) scale(1)' }
+        ], { duration: 420, easing: SB_EASE });
+      }
+    }
+
+    function openShotBox(i, sourceImg) {
+      if (shotbox.open) return;
+      showShot(i, 0);
+      shotbox.showModal();
+      if (!reduce.matches && sourceImg) {
+        const dst = sbImg.getBoundingClientRect();
+        const src = sourceImg.getBoundingClientRect();
+        if (dst.width > 10 && src.width > 10) {
+          const scale = src.width / dst.width;
+          const dx = src.left + src.width / 2 - (dst.left + dst.width / 2);
+          const dy = src.top + src.height / 2 - (dst.top + dst.height / 2);
+          sbImg.animate([
+            { transform: 'translate(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')', borderRadius: '10px' },
+            { transform: 'translate(0px, 0px) scale(1)', borderRadius: getComputedStyle(sbImg).borderRadius }
+          ], { duration: 560, easing: SB_EASE });
+        }
+      }
+    }
+
+    document.querySelectorAll('.shot').forEach((fig, i) => {
+      const img = fig.querySelector('img');
+      fig.querySelector('.shot-open').addEventListener('click', () => openShotBox(i, img));
+    });
+    const stepShot = (d) => showShot(shotIdx + d, d);
+    sbPrev.addEventListener('click', () => stepShot(-1));
+    sbNext.addEventListener('click', () => stepShot(1));
+    sbClose.addEventListener('click', () => shotbox.close());
+    shotbox.addEventListener('cancel', (e) => { e.preventDefault(); shotbox.close(); });
+    shotbox.addEventListener('click', (e) => {
+      if (e.target === shotbox || e.target === sbStage) shotbox.close();
+    });
+    shotbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepShot(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepShot(-1); }
+    });
+    let swipe = null;
+    sbStage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      swipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    });
+    sbStage.addEventListener('pointerup', (e) => {
+      if (!swipe || swipe.id !== e.pointerId) return;
+      const dx = e.clientX - swipe.x;
+      const dy = e.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) stepShot(dx < 0 ? 1 : -1);
+    });
+    sbStage.addEventListener('pointercancel', () => { swipe = null; });
+  }
 })();
