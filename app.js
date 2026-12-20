@@ -271,6 +271,7 @@
     const frontChips = [...document.querySelectorAll('.front-chip')];
     const warPanel = document.getElementById('war-panel');
     const warMain = document.getElementById('war-main');
+    const mapCallout = document.getElementById('map-callout');
     const w = {
       kicker: document.getElementById('war-kicker'), name: document.getElementById('war-name'),
       status: document.getElementById('war-status-text'), desc: document.getElementById('war-desc'),
@@ -299,6 +300,17 @@
       w.enemy.textContent = p.enemy;
       w.threat.textContent = p.threat;
       w.garrison.textContent = p.garrison;
+      const btn = planetBtns.find((b) => b.dataset.planet === id);
+      const bx = parseFloat(btn?.style.getPropertyValue('--x')) || 50;
+      const by = parseFloat(btn?.style.getPropertyValue('--y')) || 50;
+      const cx = Math.min(74, Math.max(26, bx));
+      const cy = Math.min(84, Math.max(31, by - 7));
+      mapCallout.style.setProperty('--c', p.color);
+      mapCallout.style.setProperty('--ax', Math.min(84, Math.max(16, 50 + (bx - cx) * 2.5)).toFixed(1) + '%');
+      mapCallout.style.left = cx.toFixed(1) + '%';
+      mapCallout.style.top = cy.toFixed(1) + '%';
+      document.getElementById('map-callout-name').textContent = p.name;
+      document.getElementById('map-callout-status').textContent = p.status;
       if (!reduce.matches) {
         warMain.classList.remove('swapping');
         void warMain.offsetWidth;
