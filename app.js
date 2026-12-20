@@ -105,15 +105,68 @@
 
   // Stratagem clips: play only while on screen, never under reduced motion
   const clips = [...document.querySelectorAll('.card-media video')];
+  const visibleClips = new Set();
+  let lightboxOpen = false;
   const clipIO = new IntersectionObserver((entries) => {
     for (const e of entries) {
-      if (e.isIntersecting && !reduce.matches) e.target.play().catch(() => {});
+      if (e.isIntersecting) visibleClips.add(e.target);
+      else visibleClips.delete(e.target);
+      if (e.isIntersecting && !reduce.matches && !lightboxOpen) e.target.play().catch(() => {});
       else e.target.pause();
     }
   }, { threshold: 0.35 });
   clips.forEach((v) => clipIO.observe(v));
   reduce.addEventListener?.('change', () => {
     clips.forEach((v) => { clipIO.unobserve(v); clipIO.observe(v); });
+  });
+
+  // Lightbox: expand a stratagem clip almost full-screen
+  const lightbox = document.getElementById('lightbox');
+  const lbVideo = document.getElementById('lightbox-video');
+  const lbTitle = document.getElementById('lightbox-title');
+  const lbCode = document.getElementById('lightbox-code');
+  const lbCredit = document.getElementById('lightbox-credit');
+  const lbClose = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.media-open').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const cardVideo = card.querySelector('video');
+      lbVideo.src = card.querySelector('source').getAttribute('src');
+      lbVideo.poster = cardVideo.getAttribute('poster') || '';
+      lbTitle.textContent = card.querySelector('h3').textContent;
+      lbCode.textContent = card.querySelector('.code').textContent;
+      lbCredit.textContent = '';
+      const author = card.querySelector('.card-credit a');
+      if (author) {
+        const a = document.createElement('a');
+        a.href = author.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = author.textContent;
+        lbCredit.append('Видео: ', a);
+      }
+      lightboxOpen = true;
+      clips.forEach((v) => v.pause());
+      lightbox.showModal();
+      if (!reduce.matches) lbVideo.play().catch(() => {});
+    });
+  });
+
+  lbClose.addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+  lbVideo.addEventListener('click', () => {
+    if (lbVideo.paused) lbVideo.play().catch(() => {});
+    else lbVideo.pause();
+  });
+  lightbox.addEventListener('close', () => {
+    lightboxOpen = false;
+    lbVideo.pause();
+    lbVideo.removeAttribute('src');
+    lbVideo.load();
+    if (!reduce.matches) visibleClips.forEach((v) => v.play().catch(() => {}));
   });
 
   // Interface sound
@@ -148,7 +201,7 @@
   }
   syncSound();
   document.addEventListener('pointerdown', (e) => {
-    const btn = e.target.closest('.btn, .seg button');
+    const btn = e.target.closest('.btn, .seg button, .media-open, .lightbox-close');
     if (btn && !btn.disabled) blip(btn.matches('.btn-primary') ? 620 : 480);
   });
   soundBtn.addEventListener('click', () => {
