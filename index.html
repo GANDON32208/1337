@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#07090c">
   <title>Helldivers 2 — За Демократию</title>
   <meta name="description" content="Фанатская страница о Helldivers 2: галактическая война, стратагемы, три фракции и приглашение в отряд.">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <noscript>
     <style>
       .reveal, .word { opacity: 1 !important; translate: none !important; }
@@ -18,10 +18,47 @@
 <body>
   <a class="skip" href="#main">К содержанию</a>
 
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hd-cream" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fffef8"/>
+        <stop offset=".5" stop-color="#f7f0e1"/>
+        <stop offset="1" stop-color="#d6c8ad"/>
+      </linearGradient>
+      <linearGradient id="hd-ribbon" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fdf8ee"/>
+        <stop offset="1" stop-color="#e2d4b9"/>
+      </linearGradient>
+      <symbol id="hd-star" viewBox="0 0 24 22">
+        <path d="M12 1.2l3.3 7 7.7.8-5.8 5.2 1.7 7.5L12 17.9 5.1 21.7l1.7-7.5L1 9l7.7-.8z" fill="#f4ecdb" stroke="#1b0b08" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="hd-skull" viewBox="0 0 64 70">
+        <path d="M32 3C16 3 5 14 5 28c0 8 3 14 8 18l1 8c0 5 3 8 8 8h20c5 0 8-3 8-8l1-8c5-4 8-10 8-18C59 14 48 3 32 3Z" fill="#f4ecdb" stroke="#1b0b08" stroke-width="3.6"/>
+        <ellipse cx="21" cy="29" rx="7.6" ry="8.6" fill="#1b0b08" transform="rotate(-8 21 29)"/>
+        <ellipse cx="43" cy="29" rx="7.6" ry="8.6" fill="#1b0b08" transform="rotate(8 43 29)"/>
+        <path d="M32 34.5l5.6 10.5h-11.2z" fill="#1b0b08"/>
+        <path d="M23 55v8M32 55v8M41 55v8" stroke="#1b0b08" stroke-width="3.2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="nav" id="nav">
     <div class="nav-inner wrap">
-      <a class="brand" href="#top" aria-label="Helldivers 2 — наверх">
-        <span class="brand-mark" aria-hidden="true">★</span>HELLDIVERS <span class="brand-ii">II</span>
+      <a class="brand" href="#top" aria-label="Helldivers II — Крылья истребления — наверх">
+        <svg class="logo logo-nav" viewBox="0 0 540 190" aria-hidden="true" focusable="false">
+          <text class="l-shadow" x="273" y="62" text-anchor="middle" textLength="492" lengthAdjust="spacingAndGlyphs">HELLDIVERS II</text>
+          <text class="l-word" x="270" y="58" text-anchor="middle" textLength="492" lengthAdjust="spacingAndGlyphs">HELLDIVERS II</text>
+          <path class="l-ribbon" d="M96 72h348l48 23-48 23H96l-48-23z"/>
+          <path class="l-ribbon-line" d="M110 79h320M110 111h320"/>
+          <text class="l-sub" x="270" y="107" text-anchor="middle" textLength="318" lengthAdjust="spacingAndGlyphs">КРЫЛЬЯ ИСТРЕБЛЕНИЯ</text>
+          <use href="#hd-skull" x="243" y="123" width="54" height="57"/>
+          <use href="#hd-star" x="140" y="140" width="21" height="20"/>
+          <use href="#hd-star" x="170" y="140" width="21" height="20"/>
+          <use href="#hd-star" x="200" y="140" width="21" height="20"/>
+          <use href="#hd-star" x="319" y="140" width="21" height="20"/>
+          <use href="#hd-star" x="349" y="140" width="21" height="20"/>
+          <use href="#hd-star" x="379" y="140" width="21" height="20"/>
+        </svg>
       </a>
       <nav class="nav-links" aria-label="Разделы">
         <a href="#start">С чего начать</a>
@@ -40,9 +77,96 @@
       <div class="stars" aria-hidden="true"></div>
       <div class="planet-wrap" aria-hidden="true"><div class="planet"></div></div>
 
+      <div class="ship-wrap" aria-hidden="true">
+        <div class="ship-drift">
+          <svg class="ship" viewBox="0 0 960 320" focusable="false">
+            <defs>
+              <linearGradient id="sh-hull" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c9d2de"/>
+                <stop offset=".38" stop-color="#808c9d"/>
+                <stop offset=".72" stop-color="#414b5c"/>
+                <stop offset="1" stop-color="#1c232e"/>
+              </linearGradient>
+              <linearGradient id="sh-tower" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#eef3f9"/>
+                <stop offset=".55" stop-color="#9ba7b8"/>
+                <stop offset="1" stop-color="#4a5566"/>
+              </linearGradient>
+              <linearGradient id="sh-flame" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0" stop-color="#eaf6ff"/>
+                <stop offset=".2" stop-color="#8fd0ff"/>
+                <stop offset=".55" stop-color="#3f8cff" stop-opacity=".6"/>
+                <stop offset="1" stop-color="#1a4bd8" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="sh-warm" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ff8a2a" stop-opacity=".35"/>
+                <stop offset=".55" stop-color="#ffb055" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#ffd28a" stop-opacity=".95"/>
+              </linearGradient>
+              <radialGradient id="sh-glow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#9fd6ff" stop-opacity=".9"/>
+                <stop offset=".5" stop-color="#4b9bff" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#1a4bd8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <ellipse cx="150" cy="180" rx="120" ry="46" fill="url(#sh-glow)" opacity=".8"/>
+            <polygon points="152,160 0,132 0,228 152,200" fill="url(#sh-flame)" opacity=".85"/>
+            <polygon points="152,168 30,156 30,204 152,192" fill="url(#sh-flame)"/>
+
+            <path d="M118 150l44-6v72l-44-6z" fill="#1a212c" stroke="#060a0f" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M132 158v44M146 156v48" stroke="#3b4758" stroke-width="3"/>
+
+            <path d="M936 168 780 150 620 140 470 134 434 134 412 96 354 82 288 88 264 112 238 140 200 148 152 158 152 200 200 206 300 206 480 212 660 206 820 186Z"
+                  fill="url(#sh-hull)" stroke="#070b11" stroke-width="5" stroke-linejoin="round"/>
+
+            <path d="M470 140 780 156 918 170 780 156 620 146Z" fill="#eef3f9" opacity=".35"/>
+
+            <path d="M288 88 354 82 412 96 400 120 300 118 270 116Z" fill="url(#sh-tower)" opacity=".9"/>
+            <path d="M308 100 396 98 392 110 304 112Z" fill="#ffd76a" opacity=".9"/>
+            <path d="M262 124 404 122 400 130 258 132Z" fill="#ffd76a" opacity=".7"/>
+            <path d="M352 82 350 48" stroke="#9aa7b8" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="350" cy="46" r="4" fill="#ff6a4d"/>
+
+            <path d="M560 210 604 244 660 240 700 204Z" fill="url(#sh-hull)" stroke="#070b11" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M700 220 830 212" stroke="#2a3442" stroke-width="8" stroke-linecap="round"/>
+            <path d="M696 214 830 206" stroke="#8b97a8" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+
+            <path d="M440 164 820 176" stroke="#1c2430" stroke-width="3" opacity=".6"/>
+            <path d="M500 188 760 190" stroke="#0e141c" stroke-width="3" opacity=".55"/>
+            <path d="M560 150v40" stroke="#10161f" stroke-width="3" opacity=".5"/>
+            <path d="M680 156v34" stroke="#10161f" stroke-width="3" opacity=".5"/>
+            <circle cx="520" cy="176" r="4" fill="#ffd76a"/>
+            <circle cx="600" cy="180" r="4" fill="#ffd76a"/>
+            <circle cx="706" cy="180" r="4" fill="#ffd76a"/>
+            <circle cx="462" cy="152" r="3" fill="#7fe3ff"/>
+            <circle cx="772" cy="166" r="3" fill="#7fe3ff"/>
+            <polygon points="846,160 880,166 878,174 844,168" fill="#ffd60a" opacity=".8"/>
+
+            <path d="M152 200 200 206 300 206 480 212 660 206 820 186 936 168" fill="none" stroke="url(#sh-warm)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M470 134 620 140 780 150 936 168" fill="none" stroke="#e9f1fb" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
       <div class="hero-inner">
-        <p class="eyebrow">Arrowhead Game Studios · Кооперативный шутер</p>
-        <h1>За Демократию.</h1>
+        <h1 class="hero-logo" aria-label="Helldivers II — Крылья истребления">
+          <svg class="logo logo-hero" viewBox="0 0 540 190" aria-hidden="true" focusable="false">
+            <text class="l-shadow" x="273" y="62" text-anchor="middle" textLength="492" lengthAdjust="spacingAndGlyphs">HELLDIVERS II</text>
+            <text class="l-word" x="270" y="58" text-anchor="middle" textLength="492" lengthAdjust="spacingAndGlyphs">HELLDIVERS II</text>
+            <path class="l-ribbon" d="M96 72h348l48 23-48 23H96l-48-23z"/>
+            <path class="l-ribbon-line" d="M110 79h320M110 111h320"/>
+            <text class="l-sub" x="270" y="107" text-anchor="middle" textLength="318" lengthAdjust="spacingAndGlyphs">КРЫЛЬЯ ИСТРЕБЛЕНИЯ</text>
+            <use href="#hd-skull" x="243" y="123" width="54" height="57"/>
+            <use href="#hd-star" x="140" y="140" width="21" height="20"/>
+            <use href="#hd-star" x="170" y="140" width="21" height="20"/>
+            <use href="#hd-star" x="200" y="140" width="21" height="20"/>
+            <use href="#hd-star" x="319" y="140" width="21" height="20"/>
+            <use href="#hd-star" x="349" y="140" width="21" height="20"/>
+            <use href="#hd-star" x="379" y="140" width="21" height="20"/>
+          </svg>
+        </h1>
+        <p class="hero-tag">За Демократию</p>
         <p class="lede">Четыре бойца. Одна галактика. Бесконечная война за свободу — с орбитальными ударами, жуками и очень управляемой демократией.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#join">Вступить в отряд</a>
@@ -352,6 +476,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

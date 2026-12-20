@@ -18,10 +18,11 @@
   });
   document.querySelectorAll('.reveal, .statement').forEach((el) => io.observe(el));
 
-  // Nav material + hero parallax
+  // Nav material + opening-screen parallax
   const nav = document.getElementById('nav');
   const heroInner = document.querySelector('.hero-inner');
   const planet = document.querySelector('.planet');
+  const shipWrap = document.querySelector('.ship-wrap');
   let ticking = false;
 
   function onScroll() {
@@ -32,6 +33,8 @@
     const p = Math.min(y / innerHeight, 1);
     heroInner.style.transform = `translate3d(0,${(p * 70).toFixed(1)}px,0)`;
     heroInner.style.opacity = Math.max(0, 1 - p * 1.15).toFixed(3);
+    shipWrap.style.transform = `translate3d(0,${(-p * 140).toFixed(1)}px,0)`;
+    shipWrap.style.opacity = Math.max(0, 1 - Math.max(0, p - .55) * 2.4).toFixed(3);
     planet.style.transform = `translate3d(0,${(76 - p * 10).toFixed(2)}%,0) scale(${(1 + p * 0.08).toFixed(3)})`;
   }
 
@@ -45,6 +48,7 @@
   reduce.addEventListener?.('change', () => {
     heroInner.style.cssText = '';
     planet.style.cssText = '';
+    shipWrap.style.cssText = '';
     onScroll();
   });
   onScroll();
